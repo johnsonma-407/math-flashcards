@@ -1,0 +1,11 @@
+{
+  "cards": [
+    {
+      "slug": "multiplication-garden",
+      "title": "The Multiplication Garden",
+      "description": "Grow a little garden by solving multiplication facts. A sample interactive card to show how the collection works.",
+      "image": "flashcards/multiplication-garden/cover.svg",
+      "html": "flashcards/multiplication-garden/index.html"
+    }
+  ]
+}
