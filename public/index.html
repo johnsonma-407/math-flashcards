@@ -4,60 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f6f3eb">
+  <meta name="description" content="A friendly collection of interactive math flashcards and mini-games.">
   <title>Sumspace — Math Flashcards</title>
-  <link rel="stylesheet" href="/styles.css">
-  <script src="/app.js" defer></script>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="/" aria-label="Sumspace home"><span class="brand-mark">∑</span><span>sumspace</span></a>
-    <div class="topbar-right"><span class="status-dot" aria-hidden="true"></span><span class="status-label">A little space to figure it out</span><button id="logout-button" class="quiet-button hidden" type="button">Log out</button></div>
+    <a class="brand" href="./" aria-label="Sumspace home"><span class="brand-mark">∑</span><span>sumspace</span></a>
+    <a class="top-link" href="#add-a-card">How to add a card <span aria-hidden="true">↗</span></a>
   </header>
-
-  <main>
-    <section id="login-view" class="login-view hidden" aria-labelledby="login-title">
-      <div class="login-card">
-        <div class="eyebrow">A shared study space</div>
-        <h1 id="login-title">Math is better<br><span>together.</span></h1>
-        <p>Enter your group's password to explore and share interactive flashcards.</p>
-        <form id="login-form">
-          <label for="password">Shared password</label>
-          <div class="input-row"><input id="password" name="password" type="password" autocomplete="current-password" required><button class="button button-dark" type="submit">Enter <span aria-hidden="true">↗</span></button></div>
-        </form>
-        <p id="login-message" class="form-message" role="status" aria-live="polite"></p>
-        <div class="login-foot"><span>✳</span> Made for curious minds</div>
-      </div>
-      <div class="login-doodle" aria-hidden="true"><span class="doodle-circle">π</span><span class="doodle-star">✳</span><span class="doodle-equation">x² + y² = ?</span><span class="doodle-number">42</span></div>
-    </section>
-
-    <section id="app-view" class="app-view hidden">
-      <div class="hero">
-        <div class="hero-copy"><div class="eyebrow">Your shared math corner</div><h1>Small cards.<br><span>Big aha moments.</span></h1><p>Explore a collection of community-made math cards, mini-games, and brain teasers.</p></div>
-        <div class="hero-art" aria-hidden="true"><div class="sun"></div><div class="orbit orbit-one"><span>+</span></div><div class="orbit orbit-two"><span>÷</span></div><div class="hero-card"><span class="hero-card-label">TODAY'S LITTLE PUZZLE</span><strong>8 × 7</strong><span class="hero-card-answer">= ?</span><span class="hero-spark">✳</span></div><span class="hero-pi">π</span></div>
-      </div>
-
-      <div class="section-heading"><div><div class="eyebrow">THE COLLECTION</div><h2>Pick a card <span id="card-count" class="count-pill">0</span></h2></div><button id="show-upload" class="button button-dark" type="button"><span class="plus">+</span> Add a flashcard</button></div>
-      <div id="cards-grid" class="cards-grid" aria-live="polite"></div>
-      <div id="empty-state" class="empty-state hidden"><div class="empty-icon">✳</div><h3>Your collection starts here.</h3><p>Upload an HTML flashcard or mini-game to make the first card.</p><button class="button button-dark" type="button" data-open-upload>Make the first card <span aria-hidden="true">↗</span></button></div>
-      <p class="page-note"><span>✳</span> Learn at your own pace. Help each other along the way.</p>
-    </section>
+  <main class="gallery-main">
+    <section class="hero"><div class="hero-copy"><div class="eyebrow">A SHARED STUDY SPACE</div><h1>Small cards.<br><span>Big aha moments.</span></h1><p>Browse community-made math cards, playful puzzles, and little learning games.</p></div><div class="hero-art" aria-hidden="true"><div class="sun"></div><div class="orbit orbit-one"><span>+</span></div><div class="orbit orbit-two"><span>÷</span></div><div class="hero-card"><span class="hero-card-label">TODAY'S LITTLE PUZZLE</span><strong>8 × 7</strong><span class="hero-card-answer">= ?</span><span class="hero-spark">✳</span></div><span class="hero-pi">π</span></div></section>
+    <section class="collection" aria-labelledby="collection-title"><div class="collection-heading"><div><div class="eyebrow">THE COLLECTION</div><h2 id="collection-title">Pick a card <span id="card-count" class="count-pill">0</span></h2></div><label class="search-box"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search cards..." aria-label="Search flashcards"></label></div><p id="load-message" class="load-message" role="status" aria-live="polite">Loading the collection…</p><div id="cards-grid" class="cards-grid"></div><div id="empty-state" class="empty-state hidden"><div class="empty-icon">✳</div><h3>No cards found.</h3><p>Try a different search, or add a new card to the collection.</p></div></section>
+    <section id="add-a-card" class="add-guide"><div class="guide-star" aria-hidden="true">✳</div><div><div class="eyebrow">GROW THE COLLECTION</div><h2>Have a card to share?</h2><p>Add a folder and one small entry to the collection file. No app or special software needed—just upload the files on GitHub.</p><a class="button button-dark" href="https://github.com/johnsonma-407/math-flashcards/tree/main/public/flashcards">Open the flashcards folder <span aria-hidden="true">↗</span></a></div><a class="guide-doc" href="https://github.com/johnsonma-407/math-flashcards#adding-a-flashcard">See the step-by-step guide <span aria-hidden="true">→</span></a></section><p class="page-note"><span>✳</span> Learn at your own pace. Help each other along the way.</p>
   </main>
-
-  <dialog id="upload-dialog" class="dialog">
-    <form id="upload-form" class="dialog-content">
-      <button class="dialog-close" type="button" data-close-dialog aria-label="Close">×</button>
-      <div class="eyebrow">SHARE SOMETHING CLEVER</div><h2>Add a flashcard</h2><p class="dialog-intro">Bring your own interactive lesson, puzzle, or mini-game. HTML runs in an isolated sandbox when opened.</p>
-      <label for="card-title">Name your card</label><input id="card-title" name="title" maxlength="100" placeholder="e.g. Fractions: the pizza game" required>
-      <label for="card-description">A little description <span class="optional">(optional)</span></label><textarea id="card-description" name="description" maxlength="500" rows="3" placeholder="What will people learn or play?"></textarea>
-      <label for="card-file">HTML file <span class="optional">(one file, up to 1 MB)</span></label><input id="card-file" name="file" type="file" accept=".html,text/html" required><p class="file-note">Keep your card self-contained. External resources and network requests are blocked inside the sandbox.</p>
-      <p id="upload-message" class="form-message" role="status" aria-live="polite"></p>
-      <div class="dialog-actions"><button class="button button-light" type="button" data-close-dialog>Cancel</button><button class="button button-dark" type="submit">Add to the collection <span aria-hidden="true">↗</span></button></div>
-    </form>
-  </dialog>
-
-  <dialog id="card-dialog" class="dialog card-dialog">
-    <div class="card-dialog-content"><div class="card-dialog-heading"><div><div class="eyebrow">YOUR NEXT AHA MOMENT</div><h2 id="opened-card-title"></h2><p id="opened-card-description"></p></div><button class="dialog-close" type="button" data-close-card aria-label="Close flashcard">×</button></div><iframe id="card-frame" title="Interactive flashcard" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe><p class="sandbox-note">This card is running in an isolated sandbox. It cannot access your account or the rest of this site.</p></div>
-  </dialog>
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
